@@ -16,10 +16,12 @@ plt.rcParams.update({"font.family": ["Helvetica", "Arial"], "font.size": 11,
                      "xtick.color": DARK, "ytick.color": DARK})
 
 
-def finish(fig, ax, title, source, path, xlabel=None, ylabel=None):
-    """Title top left, axis titles top left, no clutter, save."""
+def finish(fig, ax, title, source, path, xlabel=None, ylabel=None, so_what=None):
+    """Title top left, axis titles top left, optional action line, no clutter, save."""
     fig.suptitle(title, x=0.02, ha="left", fontsize=16, fontweight="bold", color="#222")
     fig.text(0.02, 0.02, source, fontsize=10)
+    if so_what:  # the action we want the reader to take
+        fig.text(0.02, 0.075, "So what: " + so_what, fontsize=12, fontweight="bold", color="#222")
     for a in fig.axes:
         for side in ["top", "right", "left", "bottom"]:
             a.spines[side].set_visible(False)
@@ -37,7 +39,7 @@ models = ["DistilBERT\n(deep learning)", "Neural network", "Linear SVM\n(simple)
 colors = [GRAY, GRAY, BLUE]
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 4.4), sharey=True)
-fig.subplots_adjust(left=0.2, right=0.95, top=0.8, bottom=0.17, wspace=0.15)
+fig.subplots_adjust(left=0.2, right=0.95, top=0.8, bottom=0.23, wspace=0.15)
 for ax, vals, labels, xmax, name in [
         (ax1, [88.4, 88.9, 89.8], ["88.4%", "88.9%", "89.8%"], 120, "Score (F1), higher is better"),
         (ax2, [1310, 63, 16], ["22 minutes", "1 minute", "16 seconds"], 1800, "Training time, shorter is better")]:
@@ -51,7 +53,8 @@ for ax, vals, labels, xmax, name in [
 ax1.set_yticks(range(3), models)
 finish(fig, ax1, "The simplest model scored highest and trained 82 times faster",
        "Same 120,000 Amazon reviews for every model: 96,000 to train, 24,000 to test.",
-       "images/model-comparison.png", ylabel="Model")
+       "images/model-comparison.png", ylabel="Model",
+       so_what="use the simple model. It is as accurate, faster, cheaper and easier to explain.")
 
 # 2. Confusion matrix (rows = true label, columns = prediction)
 cm = [[44322, 5122], [4342, 46214]]
